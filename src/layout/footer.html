@@ -1,19 +1,16 @@
 <!--
   Подвал (общий для всех страниц)
-  Figma:  десктоп 17:18329, мобилка 17:18595
-  < 768:   всё в одну колонку: о компании → контакты → соцсети → город → преимущества (2 в ряд) → «Компания» →
-           «Коллаборации» → копирайт → документы столбиком.
-  768–1199: о компании и контакты сверху, ниже — преимущества и «Компания» рядом.
-  ≥ 1200:  слева о компании и контакты (407), справа преимущества 2 × 2 и «Компания» (848); внизу — копирайт и документы.
-  Ссылки на страницы и документы — заглушки (data-stub), соцсети — адреса уточнит интегратор.
+  Figma: десктоп 111:20096, мобилка 111:20000
+  На мобильных «Компания» и «Покупателям» стоят рядом, коллаборации и преимущества — ниже.
+  С xl коллаборации находятся под «Компанией», а преимущества — в правой колонке.
 -->
 <footer class="ap-footer">
   <div class="container px-3 px-sm-4 ap-footer__inner d-flex flex-column gap-4 pt-5 pb-3 pb-md-5">
-    <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
+    <div class="ap-footer__top d-flex flex-column flex-md-row gap-4">
       <div class="ap-footer__about d-flex flex-column gap-4">
         <div class="ap-footer__brand d-flex flex-column gap-3">
           <a class="ap-footer__logo" href="/" aria-label="Apollo — на главную"><img src="@@root/img/logo.svg" width="120" height="21" alt="Apollo" loading="lazy"></a>
-          <p class="ap-footer__desc">Посуда, ножи, чайники и&nbsp;кухонная утварь трех линеек&nbsp;— с&nbsp;2001&nbsp;года. Прямые продажи от&nbsp;производителя.</p>
+          <p class="ap-footer__desc">Посуда, ножи, чайники и&nbsp;кухонная утварь для&nbsp;дома с&nbsp;2001&nbsp;года.</p>
         </div>
 
         <div class="d-flex flex-column gap-4">
@@ -24,35 +21,41 @@
           </ul>
 
           @@include('ui/socials/socials.html', { "mod": "touch" })
-
-          <p class="ap-footer__city d-flex align-items-center gap-2">
-            <svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#geo-pin"></use></svg>
-            <span class="d-flex flex-wrap align-items-center gap-2"><span>Санкт-Петербург</span><span aria-hidden="true">/</span><span>Доставка по&nbsp;всей России</span></span>
-          </p>
         </div>
       </div>
 
-      <div class="ap-footer__aside d-flex flex-column flex-md-row align-items-start justify-content-between gap-4">
-        <ul class="ap-footer__features">
-          <li class="ap-footer__feature d-flex flex-column align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#delivery"></use></svg>Доставка по&nbsp;всей РФ</li>
-          <li class="ap-footer__feature d-flex flex-column align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#payment"></use></svg>Оплата картой и&nbsp;СБП</li>
-          <li class="ap-footer__feature d-flex flex-column align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#return"></use></svg>Возврат в&nbsp;течение 14&nbsp;дней</li>
-          <li class="ap-footer__feature d-flex flex-column align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#certified"></use></svg>Сертифицировано</li>
-        </ul>
+      <div class="ap-footer__sections d-grid align-content-start align-items-start gap-4 column-gap-md-3">
+        <nav class="ap-footer__company d-flex flex-column gap-3" aria-labelledby="footer-company-title">
+          <p class="ap-footer__heading" id="footer-company-title">Компания</p>
+          <ul class="ap-footer__links d-flex flex-column gap-3">
+            <li><a href="/about">О&nbsp;компании</a></li>
+            <li><a href="/blog">Блог</a></li>
+            <li><a href="/contacts">Контакты</a></li>
+          </ul>
+        </nav>
 
-        <div class="ap-footer__company d-flex flex-column gap-4">
-          <nav class="d-flex flex-column gap-3" aria-labelledby="footer-company-title">
-            <p class="ap-footer__heading" id="footer-company-title">Компания</p>
-            <ul class="ap-footer__links d-flex flex-column gap-3">
-              <li><a href="/about">О&nbsp;компании</a></li>
-              <li><a href="/blog">Блог</a></li>
-              <li><a href="/contacts">Контакты</a></li>
-            </ul>
-          </nav>
-          <div class="d-flex flex-column align-items-start gap-3">
-            <p class="ap-footer__heading">Коллаборации</p>
-            <a class="ap-footer__partner" href="#" data-stub aria-label="Академия Штиглица"><img src="@@root/img/footer/stieglitz.svg" width="122" height="48" alt="Академия Штиглица" loading="lazy"></a>
-          </div>
+        <nav class="ap-footer__customers d-flex flex-column gap-3" aria-labelledby="footer-customers-title">
+          <p class="ap-footer__heading ap-footer__heading--customers" id="footer-customers-title">Покупателям</p>
+          <ul class="ap-footer__links d-flex flex-column gap-3">
+            <li><a href="#" data-stub>Доставка и&nbsp;оплата</a></li>
+            <li><a href="#" data-stub>Возврат и&nbsp;гарантия</a></li>
+            <li><a href="#" data-stub>Вопросы и&nbsp;ответы</a></li>
+          </ul>
+        </nav>
+
+        <div class="ap-footer__partners d-flex flex-column align-items-start gap-3">
+          <p class="ap-footer__heading ap-footer__heading--partners">Коллаборации</p>
+          <a href="#" data-stub><img class="ap-footer__partner-logo" src="@@root/img/footer/stieglitz.svg" width="122" height="48" alt="Академия Штиглица" loading="lazy"></a>
+        </div>
+
+        <div class="ap-footer__benefits d-flex flex-column gap-3 gap-xl-4">
+          <p class="ap-footer__heading">Наши преимущества</p>
+          <ul class="ap-footer__features d-grid row-gap-3 column-gap-2">
+            <li class="ap-footer__feature d-flex flex-column flex-xl-row align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#delivery"></use></svg><span>Доставка по&nbsp;всей РФ</span></li>
+            <li class="ap-footer__feature d-flex flex-column flex-xl-row align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#payment"></use></svg><span>Оплата картой и&nbsp;СБП</span></li>
+            <li class="ap-footer__feature d-flex flex-column flex-xl-row align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#return"></use></svg><span>Возврат в&nbsp;течение 14&nbsp;дней</span></li>
+            <li class="ap-footer__feature d-flex flex-column flex-xl-row align-items-start gap-2"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#certified"></use></svg><span>Сертифицировано</span></li>
+          </ul>
         </div>
       </div>
     </div>
