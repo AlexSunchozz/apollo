@@ -346,6 +346,7 @@
   cursor: pointer;
 
   input {
+    position: relative;
     flex-shrink: 0;
     width: 10px;
     height: 10px;
@@ -360,6 +361,15 @@
     &:checked {
       border-color: $c-main;
       background: $c-main;
+      color: $c-white;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+        mask: escape-svg($form-check-input-checked-bg-image) center / contain no-repeat;
+      }
     }
 
     &:focus-visible {
@@ -398,7 +408,7 @@
     }
   }
 
-  // На фото / тёмном фоне: светлые рамка и подпись, отмеченный — белый квадрат
+  // На фото / тёмном фоне: светлые рамка и подпись, тёмная галочка на белом квадрате
   &--on-dark {
     color: $c-on-dark-muted;
 
@@ -409,6 +419,7 @@
       &:checked {
         border-color: $c-white;
         background: $c-white;
+        color: $c-main;
       }
 
       &:focus-visible {
@@ -626,15 +637,17 @@
 }
 
 // --- Выпадающий список в панели над товарами (сортировка, Figma 1:2140 / мобилка 1:3099) -----------
-// .ap-select--toolbar: поле 40 до 768 (как кнопка «Фильтр»), ≥ 768 — 48 (как кнопки вида); текст 14 → 16;
+// .ap-select--toolbar: минимальная высота 40 до 768 (как кнопка «Фильтр»), ≥ 768 — 48 (как кнопки вида); текст 14 → 16;
 // список — во всю ширину поля.
 .ap-select--toolbar {
   .ap-select__toggle {
-    height: 40px;
+    height: auto;
+    min-height: 40px;
+    padding-block: 8px;
     @include text('text-14');
 
     @include media-breakpoint-up(md) {
-      height: 48px;
+      min-height: 48px;
       @include text('text-16');
     }
   }
@@ -644,28 +657,31 @@
   }
 }
 
-// --- Сортировка-меню (избранное, Figma 1:12058; мобилка 1:12344) — вместе с --toolbar ---------------------
-// Список раскрывается из того же поля: общая рамка, линия под выбранным, пункты — текст без радиокнопок
-// (16, вторичный; ховер — фирменный), выбранный в списке не повторяется.
+// --- Сортировка-меню (избранное, Figma 1:12058; мобилка 1:12344) ----------------------------------------
+// Пункты — текст без видимых радиокнопок; выбранный в списке не повторяется.
 .ap-select--menu {
-  .ap-select__toggle {
-    color: $c-main;
-
-    &[aria-expanded='true'] {
-      border-bottom-color: transparent;
-    }
+  .ap-select__value {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
-  .ap-select__panel {
-    margin-top: -1px;
-    border-top: 0;
+  &.ap-select--toolbar {
+    .ap-select__toggle[aria-expanded='true'] {
+      border-bottom-color: transparent;
+    }
 
-    &::before {
-      content: '';
-      display: block;
-      height: 1px;
-      margin-inline: 0;
-      background: $c-border;
+    .ap-select__panel {
+      margin-top: -1px;
+      border-top: 0;
+
+      &::before {
+        content: '';
+        display: block;
+        height: 1px;
+        margin-inline: 0;
+        background: $c-border;
+      }
     }
   }
 
@@ -681,6 +697,7 @@
   .ap-check {
     color: $c-text-secondary;
     @include text('text-14');
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition: color $transition;
 
@@ -807,7 +824,6 @@
   letter-spacing: 0;
 
   input {
-    position: relative;
     top: -.07em; // по центру надписи от верха заглавных до линии букв (у Nunito он чуть выше середины строки); в em — растёт с текстом
     width: 15px;
     height: 15px;

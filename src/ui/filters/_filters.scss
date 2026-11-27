@@ -95,8 +95,18 @@
     }
 
     &--half-start {
+      position: relative;
       padding-right: 16px;
-      border-right: 1px solid $c-border;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: calc(100% - 16px);
+        width: 1px;
+        background-color: $c-border;
+      }
     }
   }
 

@@ -29,13 +29,13 @@
       <div class="ap-category__toolbar">
         <p class="ap-category__count ap-category__count--found">@@found</p>
 
-        <div class="ap-category__sort ap-select ap-select--toolbar" data-select data-category-sort>
+        <div class="ap-category__sort ap-select ap-select--toolbar ap-select--menu" data-select data-category-sort>
           <button class="ap-input ap-select__toggle d-flex align-items-center justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#category-sort-list" aria-expanded="false" aria-controls="category-sort-list" aria-label="Сортировка">
             <span class="ap-select__value" data-select-value>Популярное</span>
             <svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#chevron-down"></use></svg>
           </button>
           <div class="ap-select__panel collapse" id="category-sort-list">
-            <div class="ap-select__list d-flex flex-column gap-2">
+            <div class="ap-select__list">
               <label class="ap-check"><input type="radio" name="sort" value="Популярное" checked><span>Популярное</span></label>
               <label class="ap-check"><input type="radio" name="sort" value="Сначала дешевле"><span>Сначала дешевле</span></label>
               <label class="ap-check"><input type="radio" name="sort" value="Сначала дороже"><span>Сначала дороже</span></label>

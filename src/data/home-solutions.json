@@ -25,7 +25,7 @@
     "text": "Соберите товары и&nbsp;количество в&nbsp;каталоге. Менеджер рассчитает подборку.",
     "btnText": "Собрать оптовый запрос&nbsp;→",
     "btnMod": "outline-light",
-    "href": "#",
+    "href": "/catalog",
     "img": "home-solutions/business.webp",
     "imgMobile": "home-solutions/business-mobile.webp"
   }
