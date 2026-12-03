@@ -1,12 +1,12 @@
 <!--
   Подвал (общий для всех страниц)
-  Figma: десктоп 111:20096, мобилка 111:20000
+  Figma: десктоп 119:19812, мобилка 111:20000.
   На мобильных «Компания» и «Покупателям» стоят рядом, коллаборации и преимущества — ниже.
-  С xl коллаборации находятся под «Компанией», а преимущества — в правой колонке.
+  С xl «Покупателям» стоит перед «Компанией», коллаборации — под «Компанией».
 -->
 <footer class="ap-footer">
   <div class="container px-3 px-sm-4 ap-footer__inner d-flex flex-column gap-4 pt-5 pb-3 pb-md-5">
-    <div class="ap-footer__top d-flex flex-column flex-md-row gap-4">
+    <div class="d-flex flex-column flex-md-row gap-4 gap-xl-0">
       <div class="ap-footer__about d-flex flex-column gap-4">
         <div class="ap-footer__brand d-flex flex-column gap-3">
           <a class="ap-footer__logo" href="/" aria-label="Apollo — на главную"><img src="@@root/img/logo.svg" width="120" height="21" alt="Apollo" loading="lazy"></a>
@@ -28,8 +28,7 @@
         <nav class="ap-footer__company d-flex flex-column gap-3" aria-labelledby="footer-company-title">
           <p class="ap-footer__heading" id="footer-company-title">Компания</p>
           <ul class="ap-footer__links d-flex flex-column gap-3">
-            <li><a href="/about">О&nbsp;компании</a></li>
-            <li><a href="/blog">Блог</a></li>
+            @@include('layout/company-links.html', { "linkClass": "" })
             <li><a href="/contacts">Контакты</a></li>
           </ul>
         </nav>

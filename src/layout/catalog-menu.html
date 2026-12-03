@@ -1,7 +1,7 @@
 <!--
   Меню каталога — одна разметка для всех ширин (Bootstrap Offcanvas #catalog-menu)
-  Figma:  десктоп 2:18014 (по кнопке «Меню» в шапке), мобилка 2:18199 (5-я иконка нижней панели)
-  ≥ 1200: панель под шапкой, колонки групп + «Где купить» + «Контакты».
+  Figma: десктоп 118:19913, мобилка 118:19790 (5-я иконка нижней панели).
+  ≥ 1200: панель под шапкой, колонки групп, «Компания» и «Где купить».
   < 1200: на весь экран с крестиком; группы — сеткой в 2 колонки (колонки десктопа «растворяются», display: contents).
   Группы и ссылки — data/catalog-menu.json; short — короткое название группы для мобилки.
 -->
@@ -11,12 +11,12 @@
   </button>
 
   <div class="ap-catalog__body">
-    <div class="container px-3 px-sm-4 pb-3 py-xl-4 d-flex flex-column flex-xl-row gap-4 gap-xl-3">
-      <nav class="ap-catalog__groups mb-2 mb-xl-0 d-xl-flex gap-xl-3" aria-label="Каталог">
+    <div class="ap-catalog__layout container px-3 px-sm-4 pb-3 py-xl-4 d-flex flex-column d-xl-grid gap-4 gap-xl-3">
+      <nav class="ap-catalog__groups mb-2 mb-xl-0 gap-xl-3" aria-label="Каталог">
         @@loop('layout/catalog-menu-column.html', 'data/catalog-menu.json')
       </nav>
 
-      <div class="ap-catalog__buy d-flex flex-column gap-3">
+      <div class="ap-catalog__buy d-flex flex-column gap-3 order-xl-last">
         <p class="ap-catalog__title d-none d-xl-block">Где купить</p>
         <ul class="ap-catalog__markets d-flex">
           <li><a href="#" data-stub><img src="@@root/img/markets/wildberries.svg" width="32" height="32" alt="Wildberries"></a></li>
@@ -27,6 +27,16 @@
       </div>
 
       <div class="ap-catalog__info d-flex flex-column gap-3">
+        <nav class="d-none d-xl-flex flex-column gap-3" aria-labelledby="catalog-company-title">
+          <p class="ap-catalog__title" id="catalog-company-title">Компания</p>
+          <ul class="ap-catalog__links d-flex flex-column gap-2">
+            @@include('layout/company-links.html', { "linkClass": "ap-catalog__link" })
+          </ul>
+        </nav>
+        <div class="d-none d-xl-flex flex-column align-items-start gap-3">
+          <p class="ap-catalog__title">Коллаборации</p>
+          <a class="ap-catalog__partner" href="#" data-stub><img class="d-block" src="@@root/img/footer/stieglitz.svg" width="122" height="48" alt="Академия Штиглица" loading="lazy"></a>
+        </div>
         <p class="ap-catalog__title d-none d-xl-block">Контакты</p>
         <ul class="ap-catalog__contacts d-flex flex-column gap-3">
           <li><a class="ap-catalog__contact d-flex align-items-center gap-3" href="tel:+78123241151"><svg class="ap-icon" aria-hidden="true"><use href="@@root/img/sprite.svg#phone"></use></svg>+7&nbsp;812&nbsp;324-11-51</a></li>

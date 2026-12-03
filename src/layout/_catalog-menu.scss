@@ -1,5 +1,5 @@
 // =============================================================================
-// Меню каталога (layout/catalog-menu.html) — Figma: десктоп 2:18014, мобилка 2:18199
+// Меню каталога (layout/catalog-menu.html) — Figma: десктоп 118:19913, мобилка 118:19790
 // Bootstrap Offcanvas: < 1200 — на весь экран справа; ≥ 1200 — панель под шапкой (верх — --ap-catalog-top, JS).
 //
 // Раскладка и отступы из шкалы — классами в разметке. Здесь: сетка групп на мобилке, ширины колонок,
@@ -74,6 +74,7 @@
   // Ссылки: «Текст/14», серые; наведение (Figma: «Поварские ножи») — фирменный цвет,
   // на десктопе ещё подчёркивание; всё плавно ($transition)
   &__link {
+    display: block;
     color: $c-text-secondary;
     @include text('text-14');
     text-decoration: none;
@@ -128,7 +129,7 @@
     }
   }
 
-  :is(&__close, &__title, &__link, &__contact, &__markets a):focus-visible {
+  :is(&__close, &__title, &__link, &__contact, &__partner, &__markets a):focus-visible {
     outline: 2px solid $c-main;
     outline-offset: 2px;
   }
@@ -154,17 +155,12 @@
       padding-top: 0;
     }
 
-    // Ширины колонок из макета (200 / 211 / 200). Явная width, а не flex-basis: контейнер групп
-    // считает свою ширину по содержимому. Если не помещаются (1200–1300) — сжимаются поровну.
-    &__groups {
-      flex: 0 1 auto;
-      min-width: 0;
+    &__layout {
+      grid-template-columns: minmax(0, 848px) minmax(170px, 185px) minmax(152px, 1fr);
     }
 
-    &__column {
-      width: 200px;
-      min-width: 0;
-      flex: 0 1 auto;
+    &__groups {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     &__title {
@@ -187,18 +183,8 @@
       }
     }
 
-    &__buy {
-      width: 211px;
-      flex: 0 1 auto;
-    }
-
     &__markets {
       gap: 8px;
-    }
-
-    &__info {
-      width: 200px;
-      flex: 0 1 auto;
     }
 
     &__contact--address {

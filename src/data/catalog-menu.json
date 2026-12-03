@@ -60,10 +60,10 @@
     "groups": [
       { "title": "Покупателям", "links": [
         { "text": "Доставка и&nbsp;оплата", "href": "#" },
-        { "text": "Где купить", "href": "/gde-kupit" },
+        { "text": "Где купить", "href": "/gde-kupit", "mobileOnly": true },
         { "text": "Возврат и&nbsp;гарантия", "href": "#" },
         { "text": "Вопросы и&nbsp;ответы", "href": "#" },
-        { "text": "Контакты", "href": "/contacts" }
+        { "text": "Контакты", "href": "/contacts", "mobileOnly": true }
       ] }
     ]
   }

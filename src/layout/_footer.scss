@@ -1,4 +1,4 @@
-// Подвал сайта (layout/footer.html) — Figma: десктоп 111:20096, мобилка 111:20000.
+// Подвал сайта (layout/footer.html) — Figma: десктоп 119:19812, мобилка 111:20000.
 
 @mixin _footer-nav {
   @include text('nav-18');
@@ -41,16 +41,12 @@
     @include desktop(padding-block, $sp-40);
   }
 
-  &__top {
-    @include desktop(gap, $sp-25);
-  }
-
   &__about {
     min-width: 0;
     @include desktop(gap, $sp-32);
 
     @include media-breakpoint-up(xl) {
-      flex: 0 0 min(407px, 32%);
+      flex: 0 0 25.3125%; // 324px от ширины контейнера 1280px
     }
   }
 
@@ -113,8 +109,8 @@
     @include media-breakpoint-up(xl) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-areas:
-        'company customers benefits'
-        'partners customers benefits';
+        'customers company benefits'
+        'customers partners benefits';
     }
   }
 
